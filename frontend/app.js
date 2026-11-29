@@ -31,11 +31,6 @@ const map = new maplibregl.Map({
         attribution: '© OpenStreetMap contributors',
         maxzoom: 19,
       },
-      buildings: {
-        type: 'vector',
-        tiles: [`${MARTIN}/building_tiles/{z}/{x}/{y}`],
-        minzoom: 10,
-      },
     },
     layers: [
       { id: 'osm', type: 'raster', source: 'osm', paint: { 'raster-opacity': 0.55 } },
@@ -54,12 +49,31 @@ const CONFIDENCE_COLORS = [
   /* district_estimate */ '#9a9a9a',
 ];
 
-map.on('load', () => {
+map.on('load', async () => {
+  // Prefer live tiles from Martin/PostGIS; fall back to the static
+  // demo GeoJSON when the backend isn't running.
+  let useMartin = false;
+  try {
+    const r = await fetch(`${MARTIN}/catalog`, { signal: AbortSignal.timeout(2000) });
+    useMartin = r.ok;
+  } catch { /* backend down — demo mode */ }
+
+  if (useMartin) {
+    map.addSource('buildings', {
+      type: 'vector',
+      tiles: [`${MARTIN}/building_tiles/{z}/{x}/{y}`],
+      minzoom: 10,
+    });
+  } else {
+    console.info('Martin not reachable — using demo.geojson');
+    map.addSource('buildings', { type: 'geojson', data: 'demo.geojson' });
+  }
+
   map.addLayer({
     id: 'buildings-3d',
     type: 'fill-extrusion',
     source: 'buildings',
-    'source-layer': 'building_tiles',
+    ...(useMartin ? { 'source-layer': 'building_tiles' } : {}),
     paint: {
       'fill-extrusion-color': CONFIDENCE_COLORS,
       'fill-extrusion-height': ['get', 'render_height'],

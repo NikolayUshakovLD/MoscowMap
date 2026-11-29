@@ -40,10 +40,11 @@ WITH b AS (
     VALUES ('Мясницкая ул., 13', 'Китай-город') RETURNING id
 )
 INSERT INTO building_versions
-    (building_id, geom, built_during, built_date_raw, floors, function, material, confidence, source_id)
+    (building_id, geom, built_during, demolished_during, built_date_raw, floors, function, material, confidence, source_id)
 SELECT b.id,
        ST_GeomFromText('POLYGON((37.63200 55.76300, 37.63280 55.76300, 37.63280 55.76360, 37.63200 55.76360, 37.63200 55.76300))', 4326),
        daterange('1750-01-01','1801-01-01'),
+       daterange('1931-01-01','1932-01-01'),
        'вторая половина XVIII в. (по косвенным данным)',
        2, 'residential', 'кирпич', 'district_estimate', 1
 FROM b;

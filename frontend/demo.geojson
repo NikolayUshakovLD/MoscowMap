@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1, "built_min": 155501, "demolished_max": 0,
+        "floors": 4, "render_height": 12, "function": "church",
+        "confidence": "exact", "name": "Собор Василия Блаженного"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.62255, 55.75220], [37.62370, 55.75220], [37.62370, 55.75290], [37.62255, 55.75290], [37.62255, 55.75220]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2, "built_min": 189001, "demolished_max": 0,
+        "floors": 3, "render_height": 9, "function": "market",
+        "confidence": "exact", "name": "ГУМ (Верхние торговые ряды)"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.61820, 55.75420], [37.62150, 55.75420], [37.62150, 55.75540], [37.61820, 55.75540], [37.61820, 55.75420]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3, "built_min": 175001, "demolished_max": 193102,
+        "floors": 2, "render_height": 6, "function": "residential",
+        "confidence": "district_estimate", "name": "Усадьба XVIII в. (снесена)"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.63200, 55.76300], [37.63280, 55.76300], [37.63280, 55.76360], [37.63200, 55.76360], [37.63200, 55.76300]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4, "built_min": 193101, "demolished_max": 0,
+        "floors": 5, "render_height": 15, "function": "residential",
+        "confidence": "approximate", "name": "Жилой дом, нач. 1930-х"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.63200, 55.76300], [37.63280, 55.76300], [37.63280, 55.76360], [37.63200, 55.76360], [37.63200, 55.76300]]] }
+    }
+  ]
+}

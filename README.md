@@ -37,7 +37,16 @@
 
 ## Запуск
 
-Нужен Docker (или любой PostGIS 16 + Martin 1.x).
+Быстрый старт без бэкенда (демо-режим, статичный `frontend/demo.geojson`):
+
+```bash
+cd frontend && python -m http.server 8080   # → http://localhost:8080
+```
+
+Фронтенд сам определяет, доступен ли Martin (`/catalog`), и при его
+отсутствии переключается на демо-данные.
+
+Полный стек — нужен Docker (или любой PostGIS 16 + Martin 1.x):
 
 ```bash
 docker compose up -d          # PostGIS (схема + демо-данные), Martin, фронтенд
