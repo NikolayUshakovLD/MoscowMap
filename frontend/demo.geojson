@@ -4,8 +4,65 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 1, "built_min": 155501, "demolished_max": 0,
-        "floors": 4, "render_height": 12, "function": "church",
+        "id": 1, "built_min": 148501, "demolished_max": 0,
+        "render_height": 12, "function": "fortification",
+        "confidence": "exact", "name": "Московский Кремль (стены и башни)"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [
+        [[37.6096, 55.7512], [37.6110, 55.7535], [37.6138, 55.7558], [37.6175, 55.7548], [37.6212, 55.7534], [37.6200, 55.7508], [37.6178, 55.7486], [37.6130, 55.7490], [37.6096, 55.7512]],
+        [[37.6104, 55.7515], [37.6116, 55.7533], [37.6141, 55.7551], [37.6172, 55.7542], [37.6204, 55.7531], [37.6193, 55.7510], [37.6174, 55.7494], [37.6133, 55.7498], [37.6104, 55.7515]]
+      ] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2, "built_min": 147501, "demolished_max": 0,
+        "render_height": 40, "function": "church",
+        "confidence": "exact", "name": "Успенский собор"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.6160, 55.7499], [37.6172, 55.7499], [37.6172, 55.7506], [37.6160, 55.7506], [37.6160, 55.7499]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3, "built_min": 148401, "demolished_max": 0,
+        "render_height": 32, "function": "church",
+        "confidence": "exact", "name": "Благовещенский собор"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.6177, 55.7498], [37.6187, 55.7498], [37.6187, 55.7505], [37.6177, 55.7505], [37.6177, 55.7498]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4, "built_min": 150501, "demolished_max": 0,
+        "render_height": 39, "function": "church",
+        "confidence": "exact", "name": "Архангельский собор"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.6190, 55.7492], [37.6202, 55.7492], [37.6202, 55.7499], [37.6190, 55.7499], [37.6190, 55.7492]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5, "built_min": 150501, "demolished_max": 0,
+        "render_height": 60, "function": "church",
+        "confidence": "exact", "name": "Колокольня Ивана Великого"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.6174, 55.7511], [37.6182, 55.7511], [37.6182, 55.7517], [37.6174, 55.7517], [37.6174, 55.7511]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 6, "built_min": 149101, "demolished_max": 0,
+        "render_height": 50, "function": "fortification",
+        "confidence": "exact", "name": "Спасская башня"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.6209, 55.7520], [37.6219, 55.7520], [37.6219, 55.7527], [37.6209, 55.7527], [37.6209, 55.7520]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 7, "built_min": 155501, "demolished_max": 0,
+        "render_height": 30, "function": "church",
         "confidence": "exact", "name": "Собор Василия Блаженного"
       },
       "geometry": { "type": "Polygon", "coordinates": [[[37.62255, 55.75220], [37.62370, 55.75220], [37.62370, 55.75290], [37.62255, 55.75290], [37.62255, 55.75220]]] }
@@ -13,8 +70,8 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 2, "built_min": 189001, "demolished_max": 0,
-        "floors": 3, "render_height": 9, "function": "market",
+        "id": 8, "built_min": 189001, "demolished_max": 0,
+        "render_height": 18, "function": "market",
         "confidence": "exact", "name": "ГУМ (Верхние торговые ряды)"
       },
       "geometry": { "type": "Polygon", "coordinates": [[[37.61820, 55.75420], [37.62150, 55.75420], [37.62150, 55.75540], [37.61820, 55.75540], [37.61820, 55.75420]]] }
@@ -22,20 +79,56 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 3, "built_min": 175001, "demolished_max": 193102,
-        "floors": 2, "render_height": 6, "function": "residential",
-        "confidence": "district_estimate", "name": "Усадьба XVIII в. (снесена)"
+        "id": 9, "built_min": 163601, "demolished_max": 193612,
+        "render_height": 15, "function": "church",
+        "confidence": "exact", "name": "Казанский собор (первый, снесён в 1936)"
       },
-      "geometry": { "type": "Polygon", "coordinates": [[[37.63200, 55.76300], [37.63280, 55.76300], [37.63280, 55.76360], [37.63200, 55.76360], [37.63200, 55.76300]]] }
+      "geometry": { "type": "Polygon", "coordinates": [[[37.62380, 55.75480], [37.62480, 55.75480], [37.62480, 55.75540], [37.62380, 55.75540], [37.62380, 55.75480]]] }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": 4, "built_min": 193101, "demolished_max": 0,
-        "floors": 5, "render_height": 15, "function": "residential",
-        "confidence": "approximate", "name": "Жилой дом, нач. 1930-х"
+        "id": 9, "built_min": 199301, "demolished_max": 0,
+        "render_height": 15, "function": "church",
+        "confidence": "exact", "name": "Казанский собор (воссоздан, 1993)"
       },
-      "geometry": { "type": "Polygon", "coordinates": [[[37.63200, 55.76300], [37.63280, 55.76300], [37.63280, 55.76360], [37.63200, 55.76360], [37.63200, 55.76300]]] }
+      "geometry": { "type": "Polygon", "coordinates": [[[37.62380, 55.75480], [37.62480, 55.75480], [37.62480, 55.75540], [37.62380, 55.75540], [37.62380, 55.75480]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 10, "built_min": 166901, "demolished_max": 193112,
+        "render_height": 12, "function": "church",
+        "confidence": "exact", "name": "Иверская часовня (снесена в 1931)"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.62140, 55.75550], [37.62220, 55.75550], [37.62220, 55.75600], [37.62140, 55.75600], [37.62140, 55.75550]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 11, "built_min": 158901, "demolished_max": 180512,
+        "render_height": 10, "function": "market",
+        "confidence": "approximate", "name": "Старый Гостиный двор (заменён в 1805)"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.62620, 55.75600], [37.62820, 55.75600], [37.62820, 55.75690], [37.62620, 55.75690], [37.62620, 55.75600]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 11, "built_min": 180501, "demolished_max": 0,
+        "render_height": 14, "function": "market",
+        "confidence": "exact", "name": "Гостиный двор (нынешний, 1805)"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.62620, 55.75600], [37.62820, 55.75600], [37.62820, 55.75690], [37.62620, 55.75690], [37.62620, 55.75600]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 12, "built_min": 153401, "demolished_max": 193412,
+        "render_height": 9, "function": "fortification",
+        "confidence": "approximate", "name": "Китайгородская стена (снесена в 1934)"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[[37.62760, 55.75180], [37.62820, 55.75190], [37.63280, 55.75560], [37.63240, 55.75610], [37.62740, 55.75240], [37.62760, 55.75180]]] }
     }
   ]
 }

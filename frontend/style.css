@@ -18,7 +18,7 @@ html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
 #play { width: 36px; height: 36px; border: none; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; }
 
 #controls {
-  position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 8px;
+  position: absolute; right: 12px; top: 150px; display: flex; flex-direction: column; gap: 8px;
 }
 #controls button, #overlay-control {
   background: var(--panel-bg); border: none; border-radius: 8px;

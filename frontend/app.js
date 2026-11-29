@@ -4,11 +4,11 @@
  * re-filters client-side, no re-tiling.
  */
 
-const MARTIN = 'http://localhost:3000';
+const MARTIN = 'http://127.0.0.1:3000';
 const PASTVU_API = 'https://api.pastvu.com/api2';
 const PASTVU_IMG = 'https://img.pastvu.com/h/';
 
-const MIN_YEAR = 1700;
+const MIN_YEAR = 1450;
 const MAX_YEAR = 2026;
 const MONTHS_RU = ['январь','февраль','март','апрель','май','июнь',
                    'июль','август','сентябрь','октябрь','ноябрь','декабрь'];
@@ -18,6 +18,10 @@ const fromMonthIndex = (i) => ({ year: MIN_YEAR + Math.floor(i / 12), month: (i 
 const toYyyyMm = ({ year, month }) => year * 100 + month;
 
 // ---------- map ----------
+
+// Historical scope: the Kremlin and Kitay-gorod as a historic district
+// (not the modern metro area). Navigation is locked to these bounds.
+const REGION_BOUNDS = [[37.598, 55.741], [37.650, 55.763]];
 
 const map = new maplibregl.Map({
   container: 'map',
@@ -36,9 +40,11 @@ const map = new maplibregl.Map({
       { id: 'osm', type: 'raster', source: 'osm', paint: { 'raster-opacity': 0.55 } },
     ],
   },
-  center: [37.623, 55.753],
-  zoom: 15,
-  pitch: 0,
+  center: [37.6175, 55.7515],
+  zoom: 15.3,
+  pitch: 50,           // 3D by default
+  maxBounds: REGION_BOUNDS,
+  minZoom: 13,
 });
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
 
@@ -82,8 +88,35 @@ map.on('load', async () => {
     },
   });
   applyTimeFilter(currentYyyyMm());
+  addRegionMask();
   loadOverlays();
 });
+
+// Dim everything outside the Kremlin/Kitay-gorod focus region.
+function addRegionMask() {
+  const [w, s] = REGION_BOUNDS[0];
+  const [e, n] = REGION_BOUNDS[1];
+  map.addSource('region-mask', {
+    type: 'geojson',
+    data: {
+      type: 'Feature',
+      properties: {},
+      geometry: {
+        type: 'Polygon',
+        coordinates: [
+          [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]],
+          [[w, s], [e, s], [e, n], [w, n], [w, s]],
+        ],
+      },
+    },
+  });
+  map.addLayer({
+    id: 'region-mask',
+    type: 'fill',
+    source: 'region-mask',
+    paint: { 'fill-color': '#000', 'fill-opacity': 0.45 },
+  });
+}
 
 // ---------- time slider ----------
 
@@ -94,14 +127,19 @@ const playBtn = document.getElementById('play');
 slider.min = 0;
 slider.max = toMonthIndex(MAX_YEAR, 12);
 slider.value = toMonthIndex(MAX_YEAR, 12);
+updateDateLabel();
 
 function currentYyyyMm() {
   return toYyyyMm(fromMonthIndex(Number(slider.value)));
 }
 
-function applyTimeFilter(t) {
+function updateDateLabel() {
   const { year, month } = fromMonthIndex(Number(slider.value));
   dateLabel.textContent = `${MONTHS_RU[month - 1]} ${year}`;
+}
+
+function applyTimeFilter(t) {
+  updateDateLabel();
   if (!map.getLayer('buildings-3d')) return;
   map.setFilter('buildings-3d', [
     'all',
@@ -129,9 +167,9 @@ playBtn.addEventListener('click', () => {
   playBtn.textContent = '⏸';
   playTimer = setInterval(() => {
     if (Number(slider.value) >= Number(slider.max)) return stopPlay();
-    slider.value = Number(slider.value) + 1;
+    slider.value = Number(slider.value) + 3;   // 3 months per tick
     applyTimeFilter(currentYyyyMm());
-  }, 100); // 1 month / 100 ms
+  }, 100);
 });
 function stopPlay() {
   clearInterval(playTimer);
@@ -142,6 +180,7 @@ function stopPlay() {
 // ---------- 3D toggle ----------
 
 const toggle3d = document.getElementById('toggle-3d');
+toggle3d.textContent = '2D';   // map starts in 3D
 toggle3d.addEventListener('click', () => {
   const target = map.getPitch() > 20 ? 0 : 50;
   map.easeTo({ pitch: target, duration: 800 });
