@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: moscow_hist
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # schema.sql and seed.sql run automatically on first start
+      - ./db:/docker-entrypoint-initdb.d:ro
+
+  martin:
+    image: ghcr.io/maplibre/martin:latest
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/moscow_hist
+    volumes:
+      - ./martin/config.yaml:/config.yaml:ro
+    command: ["--config", "/config.yaml"]
+    depends_on:
+      - db
+
+  frontend:
+    image: python:3.12-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./frontend:/srv:ro
+    command: ["python", "-m", "http.server", "8080", "--directory", "/srv"]
+
+volumes:
+  db_data:

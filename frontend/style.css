@@ -1,0 +1,38 @@
+:root {
+  --panel-bg: rgba(255, 255, 255, 0.92);
+  --accent: #b34724;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+#map { position: absolute; inset: 0; }
+
+#timeline {
+  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px;
+  width: min(720px, 90vw); padding: 10px 16px;
+  background: var(--panel-bg); border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+#slider { flex: 1; accent-color: var(--accent); }
+#date-label { min-width: 110px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+#play { width: 36px; height: 36px; border: none; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; }
+
+#controls {
+  position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 8px;
+}
+#controls button, #overlay-control {
+  background: var(--panel-bg); border: none; border-radius: 8px;
+  padding: 8px 12px; box-shadow: 0 1px 6px rgba(0,0,0,.2); cursor: pointer;
+}
+#overlay-control { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+
+#photos {
+  position: absolute; right: 12px; top: 64px; bottom: 100px; width: 300px;
+  background: var(--panel-bg); border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+#photos header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font-weight: 600; }
+#photos-close { border: none; background: none; font-size: 18px; cursor: pointer; }
+#photos-list { overflow-y: auto; padding: 0 12px 12px; display: grid; gap: 10px; }
+#photos-list a { display: block; color: inherit; text-decoration: none; font-size: 13px; }
+#photos-list img { width: 100%; border-radius: 8px; display: block; }
+#photos-list .year { color: #666; }

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Москва во времени</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="timeline">
+    <button id="play" title="Проиграть">▶</button>
+    <input id="slider" type="range" step="1">
+    <div id="date-label">—</div>
+  </div>
+
+  <div id="controls">
+    <button id="toggle-3d">3D</button>
+    <label id="overlay-control" hidden>
+      <span id="overlay-title"></span>
+      <input id="overlay-opacity" type="range" min="0" max="100" value="80">
+    </label>
+  </div>
+
+  <aside id="photos" hidden>
+    <header>
+      <span>Фото рядом (PastVu)</span>
+      <button id="photos-close">×</button>
+    </header>
+    <div id="photos-list"></div>
+  </aside>
+
+  <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

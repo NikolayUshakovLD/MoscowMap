@@ -1,0 +1,10 @@
+[
+  {
+    "title": "План Москвы 1817 г.",
+    "year_from": 1817,
+    "year_to": 1817,
+    "tile_template": "https://TILES-URL-TODO/{z}/{x}/{y}.png",
+    "default_opacity": 0.8,
+    "attribution": "retromap.ru"
+  }
+]
